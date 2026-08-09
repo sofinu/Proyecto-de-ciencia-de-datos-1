@@ -1,7 +1,7 @@
 # Reporte de Calidad de Datos — EVA e IDEAM
 
 **Proyecto:** Pipeline de limpieza e integración de datos — EVA (Evaluaciones Agropecuarias Municipales) + IDEAM (Normales Climatológicas de Colombia)
-**Fase documentada:** Fase 2 — Auditoría de calidad y estandarización (`notebooks/01_data_quality_and_integration.ipynb`), **revisión senior**
+**Fase documentada:** Fase 2 — Auditoría de calidad y estandarización, **revisión senior** (unificada junto con la Fase 3 en `notebooks/01_data_quality_cleaning_pipeline.ipynb`)
 **Estado:** no se ha ejecutado imputación de valores faltantes, ni integración EVA+IDEAM, ni agregación de estaciones a municipio, ni escalamiento/codificación. Este reporte refleja exactamente las cifras y conclusiones producidas por el notebook (verificado celda por celda; 0 errores de ejecución, 9/9 validaciones automáticas pasadas).
 
 ---
@@ -210,4 +210,4 @@ El hallazgo más relevante: **557 casos (77,25%) tienen `Producción > 0` sin á
 
 Ver `docs/data_cleaning_log.md` para el detalle transformación por transformación, y la sección 14 ("Auditoría metodológica final") y 15 ("Próximos pasos") del notebook para el balance de la revisión senior y la hoja de ruta de las Fases 3–6.
 
-**Actualización (Fase 3 completada):** los hallazgos #4 y #5 de esta sección (`Área Cosechada > Área Sembrada`, `Área Sembrada=0` con `Producción>0`, discrepancia de `Rendimiento`) ya no están solo documentados: están **marcados con flags de calidad** (`FLAG_AREA_COSECHADA_MAYOR_SEMBRADA`, `FLAG_AREA_SEMBRADA_CERO_PRODUCCION_POSITIVA`, `FLAG_RENDIMIENTO_INCONSISTENTE`) en `data/interim/eva_clean.csv`, generado por `notebooks/02_data_cleaning_and_treatment.ipynb`. Los hallazgos #1, #2, #3 y #6 (2006 parcial, incompatibilidad temporal, cobertura geográfica, `AO` de IDEAM) siguen abiertos y pendientes de la Fase 4. Ver `docs/data_cleaning_log.md`, sección "Fase 3", para el detalle completo.
+**Actualización (Fase 3 completada):** los hallazgos #4 y #5 de esta sección (`Área Cosechada > Área Sembrada`, `Área Sembrada=0` con `Producción>0`, discrepancia de `Rendimiento`) ya no están solo documentados: están **marcados con flags de calidad** (`FLAG_AREA_COSECHADA_MAYOR_SEMBRADA`, `FLAG_AREA_SEMBRADA_CERO_PRODUCCION_POSITIVA`, `FLAG_RENDIMIENTO_INCONSISTENTE`) en `data/interim/eva_clean.csv`, generado por `notebooks/01_data_quality_cleaning_pipeline.ipynb`. Los hallazgos #1, #2, #3 y #6 (2006 parcial, incompatibilidad temporal, cobertura geográfica, `AO` de IDEAM) siguen abiertos y pendientes de la Fase 4. Ver `docs/data_cleaning_log.md`, sección "Fase 3", para el detalle completo.

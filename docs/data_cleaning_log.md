@@ -1,6 +1,8 @@
 # Bitácora de Transformaciones — Pipeline EVA + IDEAM
 
-**Revisión senior (2026-08-09):** esta bitácora fue regenerada para coincidir exactamente con la segunda versión de `notebooks/01_data_quality_and_integration.ipynb`, resultado de una auditoría metodológica crítica sobre la primera versión (ver sección "Auditoría metodológica final" del notebook). Cada fila es una transformación efectivamente aplicada o una decisión explícita de **no transformar**, ambas trazables al notebook. Formato: `problema → evidencia → decisión → transformación → justificación → impacto`.
+**Nota de unificación (2026-08-09):** `01_data_quality_and_integration.ipynb` y `02_data_cleaning_and_treatment.ipynb` (referenciados en las secciones "Fase 2" y "Fase 3" de esta bitácora) fueron reemplazados por un único notebook: `notebooks/01_data_quality_cleaning_pipeline.ipynb`, que reproduce exactamente los mismos resultados de forma más compacta. Las cifras y decisiones documentadas abajo siguen siendo válidas; solo cambió el nombre/estructura del notebook que las genera.
+
+**Revisión senior (2026-08-09):** esta bitácora fue regenerada para coincidir con la auditoría metodológica crítica de la Fase 2 (ver "Auditoría metodológica final" en el historial de commits). Cada fila es una transformación efectivamente aplicada o una decisión explícita de **no transformar**, ambas trazables al notebook. Formato: `problema → evidencia → decisión → transformación → justificación → impacto`.
 
 | # | Fecha | Fuente | Variable(s) | Problema | Evidencia | Decisión | Transformación | Justificación | Impacto |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,13 +37,13 @@ Ninguno de los dos archivos en `data/raw/` fue modificado (verificado programát
 
 ## Auditoría metodológica final de la Fase 2 (resumen)
 
-El notebook `01_data_quality_and_integration.ipynb` incluye una sección "Auditoría metodológica final" (senior review) con 12 hallazgos clasificados por severidad (0 CRÍTICOS, 5 ALTOS, 5 MEDIOS, 1 BAJO, 1 SIN PROBLEMA), todos corregidos en esa revisión. Ver el notebook para el detalle completo con evidencia y acción tomada por cada hallazgo.
+El notebook (ahora unificado en `01_data_quality_cleaning_pipeline.ipynb`) incluía una sección "Auditoría metodológica final" (senior review) con 12 hallazgos clasificados por severidad (0 CRÍTICOS, 5 ALTOS, 5 MEDIOS, 1 BAJO, 1 SIN PROBLEMA), todos corregidos en esa revisión. Ver el notebook para el detalle completo con evidencia y acción tomada por cada hallazgo.
 
 ---
 
 # Fase 3 — Tratamiento de hallazgos y pipeline final de limpieza
 
-**Notebook:** `notebooks/02_data_cleaning_and_treatment.ipynb` (34 celdas, 0 errores, 9 validaciones post-limpieza aprobadas). Parte de los datasets auditados de la Fase 2 (`eva_auditado.csv`, `ideam_auditado.csv`); no repite la auditoría. Ningún número de esta tabla se escribió a mano: todos provienen de los `assert` y outputs del notebook.
+**Notebook (histórico):** `02_data_cleaning_and_treatment.ipynb` (34 celdas, 0 errores, 9 validaciones post-limpieza aprobadas), unificado junto con la Fase 2 en `notebooks/01_data_quality_cleaning_pipeline.ipynb`. Ningún número de esta tabla se escribió a mano: todos provienen de los `assert` y outputs del notebook.
 
 | Fecha | Fuente | Problema | Evidencia | Decisión | Transformación | Registros afectados |
 |---|---|---|---|---|---|---|
@@ -86,4 +88,4 @@ git commit -m "Versionar datasets raw y clean con DVC"
 # dvc push
 ```
 
-Mientras DVC no esté disponible, la trazabilidad de los datasets pesados se mantiene por otra vía: checksums MD5 documentados en la Fase 1/2 de este log, y regeneración 100% reproducible de `data/interim/*` a partir de `data/raw/*` ejecutando `01_data_quality_and_integration.ipynb` seguido de `02_data_cleaning_and_treatment.ipynb`.
+Mientras DVC no esté disponible, la trazabilidad de los datasets pesados se mantiene por otra vía: checksums MD5 documentados en la Fase 1/2 de este log, y regeneración 100% reproducible de `data/interim/*` a partir de `data/raw/*` ejecutando `notebooks/01_data_quality_cleaning_pipeline.ipynb`.

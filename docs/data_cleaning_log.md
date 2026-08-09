@@ -66,3 +66,24 @@ El notebook `01_data_quality_and_integration.ipynb` incluye una sección "Audito
 | `data/interim/eva_frequency_encoding_reference.csv` | 1.393 filas (categoría×variable: 32+120+223+1.018) | 3 | Tabla de referencia variable/categoria/frecuencia, para re-mapear datos nuevos sin recalcular ni filtrar información de un futuro conjunto de prueba. |
 
 `data/raw/` permanece con su tamaño original (EVA 206.068 filas, IDEAM 16.761 filas) — verificado programáticamente en la sección 3.9 del notebook.
+
+## Control de versiones (Fase 3.11)
+
+**Git:** repositorio inicializado (`git init`) el 2026-08-09. Primer commit (`8bdc19e`) incluye `src/`, `notebooks/`, `docs/` y `.gitignore`; **no incluye** `data/raw/`, `data/interim/`, `data/processed/` ni las copias de los CSV en la raíz del proyecto (excluidos por `.gitignore` para no versionar archivos pesados directamente en Git — EVA pesa 33-56 MB según el archivo, IDEAM 3-4 MB).
+
+**DVC:** se intentó instalar (`pip install dvc`) en este entorno; **la instalación falló** por un error al compilar la dependencia `antlr4-python3-runtime` (no relacionado con el proyecto, sino con el entorno de compilación disponible). DVC **no quedó configurado**. Comandos documentados para que el equipo los ejecute en un entorno donde la instalación sí complete:
+
+```bash
+pip install dvc
+dvc init
+dvc add data/raw/Evaluaciones_Agropecuarias_Municipales_EVA_20260809.csv
+dvc add data/raw/Normales_Climatológicas_de_Colombia_20260809.csv
+dvc add data/interim/eva_clean.csv data/interim/ideam_clean.csv
+git add data/raw/*.dvc data/interim/*.dvc .dvc/config
+git commit -m "Versionar datasets raw y clean con DVC"
+# Requiere además configurar un remoto DVC (local o en la nube) antes de `dvc push`:
+# dvc remote add -d storage <ruta-o-url-del-remoto>
+# dvc push
+```
+
+Mientras DVC no esté disponible, la trazabilidad de los datasets pesados se mantiene por otra vía: checksums MD5 documentados en la Fase 1/2 de este log, y regeneración 100% reproducible de `data/interim/*` a partir de `data/raw/*` ejecutando `01_data_quality_and_integration.ipynb` seguido de `02_data_cleaning_and_treatment.ipynb`.

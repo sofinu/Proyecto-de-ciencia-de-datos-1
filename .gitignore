@@ -1,0 +1,23 @@
+# Datos pesados: no versionar en Git (ver docs/data_cleaning_log.md para trazabilidad).
+# Si se configura DVC, estos paths se versionan con DVC en su lugar (ver docs/data_cleaning_log.md, Fase 3.11).
+data/raw/
+data/interim/
+data/processed/
+
+# Copias originales de las fuentes crudas en la raíz del proyecto (ya versionadas
+# de forma controlada dentro de data/raw/; ver Fase 2, selección de copia canónica).
+*.csv
+*.xlsx
+*.xls
+
+# Notebook checkpoints y cachés de Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Configuración local de Claude Code (específica de esta máquina/sesión)
+.claude/settings.local.json
